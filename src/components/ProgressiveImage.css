@@ -1,0 +1,44 @@
+.progressive-image-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #1a1a1a;
+}
+
+.progressive-image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity 0.5s ease-in-out;
+}
+
+/* Blur image - starts visible but transparent, fades in when loaded */
+.progressive-image.blur {
+  opacity: 0;
+  filter: blur(20px);
+  transform: scale(1.1); /* Slightly larger to hide blur edges */
+}
+
+.progressive-image.blur.loaded {
+  opacity: 1;
+}
+
+/* Full quality image - starts transparent, fades in when loaded */
+.progressive-image.full {
+  opacity: 0;
+  filter: blur(0);
+  z-index: 1;
+}
+
+.progressive-image.full.loaded {
+  opacity: 1;
+}
+
+/* Ensure smooth transition between blur and full */
+.progressive-image-container:hover .progressive-image.full.loaded {
+  transition: opacity 0.3s ease-in-out, transform 0.3s ease-in-out;
+}
