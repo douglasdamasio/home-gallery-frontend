@@ -1,8 +1,8 @@
 # Home Gallery - Frontend 🖼️
 
-Frontend da aplicação Home Gallery - Interface moderna tipo Google Fotos para visualização de fotos e vídeos locais.
+Frontend application for Home Gallery - Modern Google Photos-like interface for viewing local photos and videos.
 
-## Tecnologias
+## Technologies
 
 - React 18
 - TypeScript
@@ -10,167 +10,167 @@ Frontend da aplicação Home Gallery - Interface moderna tipo Google Fotos para 
 - CSS Grid
 - Fetch API
 
-## Funcionalidades
+## Features
 
-- ✅ Interface moderna tipo Google Fotos / iOS Photos
-- ✅ Agrupamento por data (Hoje, Ontem, Mês/Ano)
-- ✅ Scroll infinito com lazy loading
-- ✅ Modal fullscreen para visualização
-- ✅ Navegação por teclado (← →)
-- ✅ Filtros por tipo (fotos/vídeos)
-- ✅ Filtros por data
-- ✅ Skeleton loading durante carregamento
+- ✅ Modern Google Photos / iOS Photos-like interface
+- ✅ Date grouping (Today, Yesterday, Month/Year)
+- ✅ Infinite scroll with lazy loading
+- ✅ Fullscreen modal viewer
+- ✅ Keyboard navigation (← →)
+- ✅ Type filters (photos/videos)
+- ✅ Date filters
+- ✅ Skeleton loading during load
 - ✅ Responsive design
 
-## Requisitos
+## Requirements
 
 - Node.js 18+
-- npm ou yarn
+- npm or yarn
 
 ```bash
 node --version
 npm --version
 ```
 
-## Instalação
+## Installation
 
-### 1. Clonar o repositório
+### 1. Clone the repository
 
 ```bash
-git clone https://github.com/SEU_USUARIO/home-gallery-frontend.git
+git clone https://github.com/YOUR_USERNAME/home-gallery-frontend.git
 cd home-gallery-frontend
 ```
 
-### 2. Instalar dependências
+### 2. Install dependencies
 
 ```bash
 npm install
 ```
 
-### 3. Configurar API Backend
+### 3. Configure Backend API
 
-Edite o arquivo `src/api.ts` e configure a URL do backend:
+Edit the `src/api.ts` file and configure the backend URL:
 
 ```typescript
 const API_BASE_URL = "http://127.0.0.1:8000";
 ```
 
-## Executar
+## Running
 
-### Modo Desenvolvimento
+### Development Mode
 
 ```bash
 npm run dev
 ```
 
-O frontend estará rodando em: `http://127.0.0.1:5173`
+The frontend will be running at: `http://127.0.0.1:5173`
 
-### Build para Produção
+### Production Build
 
 ```bash
 npm run build
 ```
 
-Os arquivos otimizados estarão em: `dist/`
+Optimized files will be in: `dist/`
 
-### Preview do Build
+### Build Preview
 
 ```bash
 npm run preview
 ```
 
-## Estrutura de Arquivos
+## File Structure
 
 ```
 frontend/
 ├── src/
 │   ├── main.tsx           # Entry point
-│   ├── App.tsx            # Componente principal
-│   ├── api.ts             # Cliente da API
+│   ├── App.tsx            # Main component
+│   ├── api.ts             # API client
 │   ├── components/
-│   │   ├── Gallery.tsx           # Galeria principal
-│   │   ├── MediaGrid.tsx         # Grid de mídias
-│   │   ├── MediaThumbnail.tsx    # Item individual
-│   │   ├── ModalViewer.tsx       # Visualizador fullscreen
-│   │   ├── Header.tsx            # Cabeçalho
-│   │   ├── DateRangeFilter.tsx   # Filtro de datas
-│   │   ├── TimelineView.tsx      # Visualização timeline
-│   │   └── ProgressiveImage.tsx  # Carregamento progressivo
+│   │   ├── Gallery.tsx           # Main gallery
+│   │   ├── MediaGrid.tsx         # Media grid
+│   │   ├── MediaThumbnail.tsx    # Individual item
+│   │   ├── ModalViewer.tsx       # Fullscreen viewer
+│   │   ├── Header.tsx            # Header
+│   │   ├── DateRangeFilter.tsx   # Date filter
+│   │   ├── TimelineView.tsx      # Timeline view
+│   │   └── ProgressiveImage.tsx  # Progressive loading
 │   └── hooks/
-│       └── useLazyLoad.ts        # Hook de lazy loading
+│       └── useLazyLoad.ts        # Lazy loading hook
 ├── package.json
 ├── tsconfig.json
 ├── vite.config.ts
 └── index.html
 ```
 
-## Componentes Principais
+## Main Components
 
 ### Gallery
-Componente principal que orquestra toda a galeria:
-- Gerencia estado de mídia
-- Implementa scroll infinito
-- Controla filtros e modal
+Main component that orchestrates the entire gallery:
+- Manages media state
+- Implements infinite scroll
+- Controls filters and modal
 
 ### MediaGrid
-Grid responsivo que exibe as thumbnails:
-- CSS Grid com auto-fill
-- Agrupamento por data
-- Lazy loading de imagens
+Responsive grid that displays thumbnails:
+- CSS Grid with auto-fill
+- Date grouping
+- Image lazy loading
 
 ### MediaThumbnail
-Item individual da galeria:
+Individual gallery item:
 - Progressive loading
-- Skeleton enquanto carrega
-- Badges para vídeos
+- Skeleton while loading
+- Video badges
 
 ### ModalViewer
-Visualizador fullscreen:
-- Navegação por teclado
-- Zoom e pan (futuro)
-- Informações EXIF
-- Player de vídeo nativo
+Fullscreen viewer:
+- Keyboard navigation
+- Zoom and pan (future)
+- EXIF information
+- Native video player
 
 ### DateRangeFilter
-Filtro de período de datas:
-- Calendário de início e fim
-- Validação de datas
-- Reset de filtros
+Date range filter:
+- Start and end calendar
+- Date validation
+- Filter reset
 
 ### TimelineView
-Visualização em linha do tempo:
-- Agrupamento por data
-- Headers de seção
-- Scroll suave
+Timeline view:
+- Date grouping
+- Section headers
+- Smooth scrolling
 
-## Atalhos de Teclado
+## Keyboard Shortcuts
 
-No modal de visualização:
-- `ESC` - Fechar modal
-- `←` - Mídia anterior
-- `→` - Próxima mídia
+In the viewer modal:
+- `ESC` - Close modal
+- `←` - Previous media
+- `→` - Next media
 
-## Configuração
+## Configuration
 
 ### API Base URL
 
-Edite `src/api.ts`:
+Edit `src/api.ts`:
 
 ```typescript
-const API_BASE_URL = "http://seu-servidor.com:8000";
+const API_BASE_URL = "http://your-server.com:8000";
 ```
 
-### Itens por Página
+### Items per Page
 
-Edite `src/components/Gallery.tsx`:
+Edit `src/components/Gallery.tsx`:
 
 ```typescript
-const ITEMS_PER_PAGE = 100; // Ajuste conforme necessário
+const ITEMS_PER_PAGE = 100; // Adjust as needed
 ```
 
-### Tamanho das Thumbnails
+### Thumbnail Size
 
-Edite `src/components/MediaGrid.css`:
+Edit `src/components/MediaGrid.css`:
 
 ```css
 .media-grid {
@@ -181,32 +181,32 @@ Edite `src/components/MediaGrid.css`:
 ## Performance
 
 ### Lazy Loading
-- Imagens carregadas apenas quando visíveis
+- Images loaded only when visible
 - Intersection Observer API
-- Threshold configurável
+- Configurable threshold
 
-### Scroll Infinito
-- Carrega mais itens ao chegar no fim
-- Debounce para evitar requisições duplicadas
-- Estado de loading visual
+### Infinite Scroll
+- Loads more items when reaching the end
+- Debounce to avoid duplicate requests
+- Visual loading state
 
-### Otimizações
-- Thumbnails otimizados (nunca carrega arquivos originais no grid)
-- Skeleton loading para feedback visual
-- Memoização de componentes pesados
-- CSS Grid para layout eficiente
+### Optimizations
+- Optimized thumbnails (never loads original files in grid)
+- Skeleton loading for visual feedback
+- Memoization of heavy components
+- CSS Grid for efficient layout
 
-## Desenvolvimento
+## Development
 
-### Adicionar novo filtro
+### Adding a new filter
 
-1. Adicione estado no `Gallery.tsx`
-2. Crie componente de filtro
-3. Passe para API em `api.ts`
+1. Add state in `Gallery.tsx`
+2. Create filter component
+3. Pass to API in `api.ts`
 
-### Customizar tema
+### Customize theme
 
-Edite `src/index.css`:
+Edit `src/index.css`:
 
 ```css
 :root {
@@ -216,56 +216,56 @@ Edite `src/index.css`:
 }
 ```
 
-### Adicionar nova visualização
+### Adding a new view
 
-1. Crie componente em `src/components/`
-2. Adicione rota ou toggle no `App.tsx`
-3. Estilize com CSS module ou arquivo .css dedicado
+1. Create component in `src/components/`
+2. Add route or toggle in `App.tsx`
+3. Style with CSS module or dedicated .css file
 
 ## Troubleshooting
 
 ### CORS errors
-Certifique-se que o backend está configurado com CORS correto:
+Make sure the backend is configured with correct CORS:
 ```python
 # backend/settings.py
 CORS_ORIGINS = ["http://127.0.0.1:5173"]
 ```
 
-### Vídeos não carregam
-Verifique se o backend tem FFmpeg instalado e está gerando thumbnails.
+### Videos not loading
+Check if the backend has FFmpeg installed and is generating thumbnails.
 
-### Performance lenta
-- Reduza `ITEMS_PER_PAGE`
-- Verifique Network tab no DevTools
-- Confirme que está usando thumbnails e não arquivos originais
+### Slow performance
+- Reduce `ITEMS_PER_PAGE`
+- Check Network tab in DevTools
+- Confirm you're using thumbnails and not original files
 
 ### Build errors
 ```bash
-# Limpar cache e reinstalar
+# Clear cache and reinstall
 rm -rf node_modules package-lock.json
 npm install
 ```
 
 ## Backend
 
-Este frontend funciona com o backend Python:
-- Repositório: [home-gallery-backend](https://github.com/SEU_USUARIO/home-gallery-backend)
+This frontend works with the Python backend:
+- Repository: [home-gallery-backend](https://github.com/YOUR_USERNAME/home-gallery-backend)
 
-## Próximas Funcionalidades
+## Upcoming Features
 
-- [ ] Busca por texto
-- [ ] Filtros avançados
-- [ ] Favoritos
-- [ ] Álbuns personalizados
-- [ ] Compartilhamento
-- [ ] Edição básica de fotos
-- [ ] Suporte a RAW
+- [ ] Text search
+- [ ] Advanced filters
+- [ ] Favorites
+- [ ] Custom albums
+- [ ] Sharing
+- [ ] Basic photo editing
+- [ ] RAW support
 - [ ] PWA / Offline support
 
-## Licença
+## License
 
-Uso pessoal livre.
+Free personal use.
 
 ---
 
-Desenvolvido com ❤️ para uso local
+Developed with ❤️ for local use
